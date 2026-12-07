@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="wb" ng-csp>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gallery – WebBricks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=Fraunces:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js"></script>
+<script src="../assets/app.js"></script>
+</head>
+<body ng-controller="Gallery">
+
+<div id="gallery">
+<div class="wrap">
+  <header>
+    <a class="logo" href="../index.html"><i></i>WebBricks</a>
+    <nav><a href="../index.html">Home</a><a href="../index.html#contact">Contact</a></nav>
+  </header>
+  <section style="padding-top:50px">
+    <h2 class="t">Gallery</h2>
+    <p class="sub">Three model websites: a restaurant, a heating and AC company and a school. Each has its own style, built from the WebBricks look.</p>
+    <div class="gg">
+      <a class="glass gcard" ng-repeat="w in sites" ng-href="{{w.id}}/index.html">
+        <div class="pv" ng-class="'pv-'+w.id"><small>{{w.name}}</small><b>{{w.h}}</b></div>
+        <h3>{{w.label}}</h3><p>{{w.desc}}</p><span class="tl">View model website</span>
+      </a>
+    </div>
+  </section>
+</div>
+</div>
+
+
+</body>
+</html>

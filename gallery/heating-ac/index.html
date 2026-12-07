@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="wb" ng-csp>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cool Breeze Heating & Air (model heating and AC website) – WebBricks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=Fraunces:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js"></script>
+<script src="../../assets/app.js"></script>
+</head>
+<body ng-controller="Model" data-site="heating-ac">
+
+<div ng-if="site" class="model" ng-class="'m-'+site.id">
+<div class="wrap">
+  <div class="mhero">
+    <div class="mh"><span class="mn">{{site.name}}</span><a class="back" href="../index.html">Back to the WebBricks gallery</a></div>
+    <div class="in">
+      <h1>{{site.h}}</h1>
+      <p class="lead">{{site.p}}</p>
+      <div class="cta"><a class="tl" href="">{{site.cta[0]}}</a><a class="tl" href="">{{site.cta[1]}}</a></div>
+    </div>
+  </div>
+  <div class="msec mabout"><h2>{{site.about.title}}</h2><p ng-repeat="t in site.about.text">{{t}}</p></div>
+  <div class="msec" ng-repeat="L in site.lists">
+    <h2>{{L.title}}</h2>
+    <ul class="mitems" ng-class="{glass:site.id==='restaurant'}"><li ng-repeat="i in L.items"><span>{{i[0]}}<small ng-if="i[2]">{{i[2]}}</small></span><em>{{i[1]}}</em></li></ul>
+  </div>
+  <div class="msec"><h2>{{site.quotesTitle}}</h2>
+    <div class="mq"><blockquote class="glass" ng-repeat="q in site.quotes">{{q[0]}}<cite>{{q[1]}}</cite></blockquote></div>
+  </div>
+  <div class="msec mfaq"><h2>Questions</h2>
+    <details class="glass" ng-repeat="q in site.faq"><summary>{{q[0]}}</summary><p>{{q[1]}}</p></details>
+  </div>
+  <div class="msec"><h2>{{site.infoTitle}}</h2>
+    <div class="minfo" style="margin-top:0"><div class="glass" ng-repeat="n in site.info"><b>{{n[0]}}</b>{{n[1]}}</div></div>
+  </div>
+  <div class="mfoot"><span>Model website by WebBricks. All names and details are samples.</span><a class="back" href="../index.html">Back to the gallery</a></div>
+</div>
+</div>
+
+
+</body>
+</html>

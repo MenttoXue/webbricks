@@ -1,4 +1,70 @@
 <!DOCTYPE html>
+<html lang="en" ng-app="wb" ng-csp>
 <head>
-    <meta http-equiv="refresh" content="0; url=home.html">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WebBricks – Build Your Website, Brick by Brick</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=Fraunces:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js"></script>
+<script src="assets/app.js"></script>
 </head>
+<body ng-controller="Main">
+
+<div>
+<div class="hero">
+<div class="wrap" style="width:100%;display:flex;flex-direction:column;flex:1">
+  <header>
+    <a class="logo" href="#top"><img class="logo-img" src="assets/logo.png" alt="WebBricks Logo">WebBricks</a>
+    <nav><a href="gallery/index.html">Gallery</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav>
+  </header>
+  <main class="hero-main" id="top">
+    <div>
+      <h1>Build Your Website, Brick by Brick</h1>
+      <p class="lead">WebBricks designs and builds websites for restaurants, heating and AC companies, schools and other local businesses. Tell us what you do and we'll send a quote.</p>
+      <div class="cta"><a class="tl" href="#contact">Get a free quote</a><a class="tl" href="gallery/index.html">See examples</a></div>
+    </div>
+  </main>
+</div>
+</div>
+<div class="wrap">
+<section id="work">
+  <h2 class="t">Who we build for</h2>
+  <p class="sub">A diner looks for the menu and a way to book. A homeowner with no heat looks for a phone number. We start each site from what your visitor came to do.</p>
+  <div class="grid"><div class="glass" ng-repeat="s in services"><h3>{{s.name}}</h3><p>{{s.text}}</p></div></div>
+  <p class="sub" style="margin:34px 0 0">Want to see the results? <a class="tl" href="gallery/index.html">Open the gallery</a></p>
+</section>
+<section>
+  <div class="two">
+    <div><h2 class="t">What you get</h2><p class="sub">One team does the design, the code and the hosting.</p></div>
+    <ul class="checks"><li ng-repeat="f in features">{{f}}</li></ul>
+  </div>
+</section>
+<section id="how">
+  <div class="two">
+    <div><h2 class="t">How a project runs</h2></div>
+    <ol class="steps"><li ng-repeat="s in steps"><b>{{s[0]}}</b>{{s[1]}}</li></ol>
+  </div>
+</section>
+<section id="contact">
+  <div class="contact glass">
+    <div><h2 class="t">Tell us about your business.</h2><p>We'll email you back with ideas and a price.</p></div>
+    <form name="form" ng-submit="send(form)" novalidate>
+      <label>Your name<input name="name" ng-model="f.name" required autocomplete="name" placeholder="Jane Smith"></label>
+      <label>Email<input name="email" type="email" ng-model="f.email" required autocomplete="email" placeholder="you@example.com"></label>
+      <label>Type of business<select ng-model="f.type" ng-options="t for t in types"></select></label>
+      <label>What do you need?<textarea ng-model="f.note" placeholder="Tell us what your business does and what you want the site to do"></textarea></label>
+      <button class="btn" type="submit">Send request</button>
+      <div id="msg" role="status">{{msg}}</div>
+    </form>
+  </div>
+</section>
+<footer><span>© 2026 WebBricks</span><span>hello@webbricks.example</span></footer>
+</div>
+</div>
+
+
+</body>
+</html>
